@@ -1,0 +1,475 @@
+{
+  "info": {
+    "_postman_id": "3124a5e3-f035-4989-99e1-9f98daa503b1",
+    "name": "Qa Serverest API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58934905",
+    "_collection_link": "https://go.postman.co/collection/58934905-3124a5e3-f035-4989-99e1-9f98daa503b1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "item": [
+        {
+          "name": "Login com credenciais validas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "const token = response.authorization.split(\" \")[1];",
+                  "pm.environment.set(\"token\", token);",
+                  "",
+                  "pm.test(\"Validar o status code 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Validar estrutura de resposta json\", function(){",
+                  "   pm.response.to.be.json;",
+                  "})",
+                  "",
+                  "pm.test(\"Validar mensagem exibida 'Login realizado com sucesso'\", function (){",
+                  "    pm.expect(response.message).to.eql(\"Login realizado com sucesso\");",
+                  "});",
+                  "",
+                  "pm.test(\"Validar a geração do token de autenticação\", function (){",
+                  "    pm.expect(token).to.not.be.null;",
+                  "})",
+                  "",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"{{email_teste}}\",\r\n    \"password\": \"{{senha_teste}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/login",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login com credenciais invalidas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Validar a mensagem de erro: 'Email e/ou senha inválidos'\", function(){",
+                  "    pm.expect(response.message).to.eql(\"Email e/ou senha inválidos\")",
+                  "})",
+                  "",
+                  "pm.test(\"Validar que nenhum token foi fornecido\", function(){",
+                  "    pm.expect(response.authorization).to.not.exist",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"joaotest@example.com\",\r\n    \"password\": \"Teste@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/login",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Consultar usuarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Validar a estrutura da resposta JSON.\", function(){",
+                  "    pm.response.to.be.json",
+                  "})",
+                  "",
+                  "pm.test(\"Validar os campos retornados.\",function(){",
+                  "    pm.expect(response).to.have.property(\"quantidade\");",
+                  "    pm.expect(response).to.have.property(\"usuarios\");",
+                  "    pm.expect(response.quantidade).to.be.at.least(1);",
+                  "    pm.expect(response.usuarios).to.be.an('array')",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/usuarios",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar Usuarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Validar a mensagem de confirmação: 'Cadastro realizado com sucesso'\", function(){",
+                  "    pm.expect(response.message).to.be.eql(\"Cadastro realizado com sucesso\")",
+                  "})",
+                  "",
+                  "pm.test(\"Validar o identificador do usuário criado\", function(){",
+                  "    pm.expect(response._id).to.not.be.null",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"João da Silva\",\r\n    \"email\": \"{{email_teste}}\",\r\n    \"password\": \"{{senha_teste}}\",\r\n    \"administrador\": \"true\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/usuarios",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 200\", function (){",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "}) ",
+                  "",
+                  "pm.test(\"Validar a mensagem de confirmação 'Registro alterado com sucesso'\", function(){",
+                  "    pm.expect(response.message).to.be.eql(\"Registro alterado com sucesso\")",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"leonardo da silva\",\r\n    \"email\": \"leonardo@example.com\",\r\n    \"password\": \"Teste@123\",\r\n    \"administrador\": \"true\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/usuarios/LeOTqhGaIsQc2gkk",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "usuarios",
+                "LeOTqhGaIsQc2gkk"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Validar a mensagem de confirmação: 'Registro excluído com sucesso'\", function(){",
+                  "    pm.expect(response.message).to.eql(\"Registro excluído com sucesso\");        ",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/usuarios/kiEgUeCXsPB2r0T6",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "usuarios",
+                "kiEgUeCXsPB2r0T6"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Produtos",
+      "item": [
+        {
+          "name": "Cadastrar produto com autenticação",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Validar a mensagem de confirmação: 'Cadastro realizado com sucesso'\", function(){",
+                  "    pm.expect(response.message).to.eql(\"Cadastro realizado com sucesso\");        ",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"{{$randomProductName}}\",\r\n  \"preco\": {{$randomInt}},\r\n  \"descricao\": \"{{$randomProductAdjective}}\",\r\n  \"quantidade\": {{$randomInt}}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/produtos",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar produto SEM autenticação",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Validar a mensagem de autorizacao: 'Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\", function () {",
+                  "    pm.expect(response.message).to.eql(\"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\")",
+                  "})",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_14lb}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"{{$randomProductName}}\",\r\n  \"preco\": {{$randomInt}},\r\n  \"descricao\": \"{{$randomProductAdjective}}\",\r\n  \"quantidade\": {{$randomInt}}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/produtos",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar Produtos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Validar a estrutura JSON\", function(){",
+                  "    pm.response.to.be.json;",
+                  "})",
+                  "",
+                  "pm.test(\"Validar os campos retornados\", function(){",
+                  "    pm.expect(response.quantidade).to.be.a('number');",
+                  "    pm.expect(response.quantidade).to.be.at.least(1);",
+                  "    pm.expect(response.produtos).to.be.an('array');",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/produtos",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "BaseURL",
+      "value": ""
+    }
+  ]
+}

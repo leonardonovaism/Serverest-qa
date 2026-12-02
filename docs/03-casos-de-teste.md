@@ -392,7 +392,7 @@ Os testes de API serão realizados inicialmente no Postman e posteriormente pode
 
 **Resultado esperado:** API deve retornar a listagem de usuários conforme os parâmetros da requisição.
 
-**Status:** Não executado.
+**Status:** Aprovado.
 
 ### CT-API-002 — Cadastrar usuário via API
 
@@ -408,7 +408,7 @@ Os testes de API serão realizados inicialmente no Postman e posteriormente pode
 
 **Resultado esperado:** API deve cadastrar o usuário com sucesso.
 
-**Status:** Não executado.
+**Status:** Aprovado.
 
 ### CT-API-003 — Realizar login via API
 
@@ -424,7 +424,7 @@ Os testes de API serão realizados inicialmente no Postman e posteriormente pode
 
 **Resultado esperado:** API deve autenticar o usuário e retornar o token conforme a documentação.
 
-**Status:** Não executado.
+**Status:** Aprovado.
 
 ### CT-API-004 — Realizar login com credenciais inválidas
 
@@ -440,7 +440,7 @@ Os testes de API serão realizados inicialmente no Postman e posteriormente pode
 
 **Resultado esperado:** API deve rejeitar a autenticação.
 
-**Status:** Não executado.
+**Status:** Aprovado.
 
 ### CT-API-005 — Cadastrar produto sem autenticação
 
@@ -455,7 +455,7 @@ Os testes de API serão realizados inicialmente no Postman e posteriormente pode
 
 **Resultado esperado:** API deve rejeitar a operação sem autenticação válida.
 
-**Status:** Não executado.
+**Status:** Aprovado.
 
 ### CT-API-006 — Consultar produtos
 
@@ -471,7 +471,7 @@ Os testes de API serão realizados inicialmente no Postman e posteriormente pode
 
 **Resultado esperado:** API deve retornar a listagem de produtos.
 
-**Status:** Não executado.
+**Status:** Aprovado.
 
 ### CT-API-007 — Atualizar usuário via API
 
@@ -487,7 +487,7 @@ Os testes de API serão realizados inicialmente no Postman e posteriormente pode
 
 **Resultado esperado:** API deve atualizar os dados do usuário identificado.
 
-**Status:** Não executado.
+**Status:** Aprovado.
 
 ### CT-API-008 — Excluir usuário via API
 
@@ -503,7 +503,7 @@ Os testes de API serão realizados inicialmente no Postman e posteriormente pode
 
 **Resultado esperado:** API deve excluir o usuário e refletir a operação em consultas posteriores.
 
-**Status:** Não executado.
+**Status:** aprovado.
 
 ---
 
