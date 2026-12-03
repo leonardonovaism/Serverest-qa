@@ -8,6 +8,201 @@
   },
   "item": [
     {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Consultar usuarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Validar a estrutura da resposta JSON.\", function(){",
+                  "    pm.response.to.be.json",
+                  "})",
+                  "",
+                  "pm.test(\"Validar os campos retornados.\",function(){",
+                  "    pm.expect(response).to.have.property(\"quantidade\");",
+                  "    pm.expect(response).to.have.property(\"usuarios\");",
+                  "    pm.expect(response.quantidade).to.be.at.least(1);",
+                  "    pm.expect(response.usuarios).to.be.an('array')",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/usuarios",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar Usuarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Validar a mensagem de confirmação: 'Cadastro realizado com sucesso'\", function(){",
+                  "    pm.expect(response.message).to.be.eql(\"Cadastro realizado com sucesso\")",
+                  "})",
+                  "",
+                  "pm.test(\"Validar o identificador do usuário criado\", function(){",
+                  "    pm.expect(response._id).to.not.be.null",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"João da Silva\",\r\n    \"email\": \"{{$randomEmail}}\",\r\n    \"password\": \"{{$randomPassword}}\",\r\n    \"administrador\": \"true\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/usuarios",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 200\", function (){",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "}) ",
+                  "",
+                  "pm.test(\"Validar a mensagem de confirmação 'Registro alterado com sucesso'\", function(){",
+                  "    pm.expect(response.message).to.be.eql(\"Registro alterado com sucesso\")",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"leonardo da silva\",\r\n    \"email\": \"leonardo@example.com\",\r\n    \"password\": \"Teste@123\",\r\n    \"administrador\": \"true\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/usuarios/Bd4UWP93CleVvHIA",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "usuarios",
+                "Bd4UWP93CleVvHIA"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Validar o status code 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Validar a mensagem de confirmação: 'Registro excluído com sucesso'\", function(){",
+                  "    pm.expect(response.message).to.eql(\"Registro excluído com sucesso\");        ",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/usuarios/aWTUcyrMNjnZhAWi",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "usuarios",
+                "aWTUcyrMNjnZhAWi"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
       "name": "Login",
       "item": [
         {
@@ -16,7 +211,6 @@
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "const response = pm.response.json();",
                   "const token = response.authorization.split(\" \")[1];",
@@ -39,7 +233,10 @@
                   "})",
                   "",
                   ""
-                ]
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
               }
             }
           ],
@@ -48,7 +245,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\": \"{{email_teste}}\",\r\n    \"password\": \"{{senha_teste}}\"\r\n}",
+              "raw": "{\r\n    \"email\": \"joao.teste@example.com\",\r\n    \"password\": \"Teste@123\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -111,195 +308,6 @@
               ],
               "path": [
                 "login"
-              ]
-            }
-          },
-          "response": []
-        }
-      ]
-    },
-    {
-      "name": "Usuarios",
-      "item": [
-        {
-          "name": "Consultar usuarios",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const response = pm.response.json();",
-                  "",
-                  "pm.test(\"Validar o status code 200\", function () {",
-                  "    pm.response.to.have.status(200);",
-                  "});",
-                  "",
-                  "pm.test(\"Validar a estrutura da resposta JSON.\", function(){",
-                  "    pm.response.to.be.json",
-                  "})",
-                  "",
-                  "pm.test(\"Validar os campos retornados.\",function(){",
-                  "    pm.expect(response).to.have.property(\"quantidade\");",
-                  "    pm.expect(response).to.have.property(\"usuarios\");",
-                  "    pm.expect(response.quantidade).to.be.at.least(1);",
-                  "    pm.expect(response.usuarios).to.be.an('array')",
-                  "})"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{BaseURL}}/usuarios",
-              "host": [
-                "{{BaseURL}}"
-              ],
-              "path": [
-                "usuarios"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Cadastrar Usuarios",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const response = pm.response.json();",
-                  "",
-                  "pm.test(\"Validar o status code 201\", function () {",
-                  "    pm.response.to.have.status(201);",
-                  "});",
-                  "",
-                  "pm.test(\"Validar a mensagem de confirmação: 'Cadastro realizado com sucesso'\", function(){",
-                  "    pm.expect(response.message).to.be.eql(\"Cadastro realizado com sucesso\")",
-                  "})",
-                  "",
-                  "pm.test(\"Validar o identificador do usuário criado\", function(){",
-                  "    pm.expect(response._id).to.not.be.null",
-                  "})"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"nome\": \"João da Silva\",\r\n    \"email\": \"{{email_teste}}\",\r\n    \"password\": \"{{senha_teste}}\",\r\n    \"administrador\": \"true\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{BaseURL}}/usuarios",
-              "host": [
-                "{{BaseURL}}"
-              ],
-              "path": [
-                "usuarios"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Atualizar usuário",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const response = pm.response.json();",
-                  "",
-                  "pm.test(\"Validar o status code 200\", function (){",
-                  "    pm.expect(pm.response.code).to.eql(200);",
-                  "}) ",
-                  "",
-                  "pm.test(\"Validar a mensagem de confirmação 'Registro alterado com sucesso'\", function(){",
-                  "    pm.expect(response.message).to.be.eql(\"Registro alterado com sucesso\")",
-                  "})"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"nome\": \"leonardo da silva\",\r\n    \"email\": \"leonardo@example.com\",\r\n    \"password\": \"Teste@123\",\r\n    \"administrador\": \"true\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{BaseURL}}/usuarios/LeOTqhGaIsQc2gkk",
-              "host": [
-                "{{BaseURL}}"
-              ],
-              "path": [
-                "usuarios",
-                "LeOTqhGaIsQc2gkk"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Excluir usuário",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const response = pm.response.json();",
-                  "",
-                  "pm.test(\"Validar o status code 200\", function () {",
-                  "    pm.response.to.have.status(200);",
-                  "});",
-                  "",
-                  "pm.test(\"Validar a mensagem de confirmação: 'Registro excluído com sucesso'\", function(){",
-                  "    pm.expect(response.message).to.eql(\"Registro excluído com sucesso\");        ",
-                  "})"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{BaseURL}}/usuarios/kiEgUeCXsPB2r0T6",
-              "host": [
-                "{{BaseURL}}"
-              ],
-              "path": [
-                "usuarios",
-                "kiEgUeCXsPB2r0T6"
               ]
             }
           },
@@ -466,10 +474,28 @@
       }
     ]
   },
-  "variable": [
+  "event": [
     {
-      "key": "BaseURL",
-      "value": ""
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
     }
   ]
 }

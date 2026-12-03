@@ -4,25 +4,20 @@
 	"values": [
 		{
 			"key": "token",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvYW8udGVzdGVAZXhhbXBsZS5jb20iLCJwYXNzd29yZCI6IlRlc3RlQDEyMyIsImlhdCI6MTc5NjM0MDk3NCwiZXhwIjoxNzk2MzQxNTc0fQ.pma0xJcMZ4x6QTKeT94PIR6jT3_bmPVV-10MZ5Ht8_s",
 			"type": "default",
 			"enabled": true,
 			"secret": true
 		},
 		{
-			"key": "email_teste",
-			"value": "",
-			"type": "default",
-			"enabled": true
-		},
-		{
-			"key": "senha_teste",
-			"value": "",
+			"key": "BaseURL",
+			"value": "https://serverest.dev",
 			"type": "default",
 			"enabled": true
 		}
 	],
 	"color": 120,
 	"_postman_variable_scope": "environment",
-	"_postman_exported_at": "2026-12-02T23:20:37.165Z",
-	"_postman_exported_using": "Postman/12.39.3"
+	"_postman_exported_at": "2026-12-03T23:38:02.765Z",
+	"_postman_exported_using": "Postman/12.39.4"
 }
