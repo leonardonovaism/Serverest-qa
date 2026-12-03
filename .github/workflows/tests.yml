@@ -1,31 +1,25 @@
-
-name: API Tests - ServeRest
+name: Run Postman API Tests
 
 on:
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  workflow_dispatch:
+    branches:
+      - '**'
 
 jobs:
-  api-tests:
-    name: Execute API Tests
+  api-test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v3
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Node
+        uses: actions/setup-node@v3
         with:
-          node-version: '20'
+          node-version: 18
 
       - name: Install Newman
         run: npm install -g newman
 
-      - name: Run Postman Collection
-        run: |
-          newman run postman/collections/ServeRest.postman_collection.json \
-          -e postman/environments/ServeRest.postman_environment.json
+      - name: Run Collection
+        run: newman run postman\collections/ServeRest-API.postman_collection.json -e ServeRest-QA.json
