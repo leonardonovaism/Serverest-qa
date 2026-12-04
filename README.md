@@ -1,4 +1,4 @@
-# 🧪 api-testes-postman
+# 🧪 Projeto QA — Testes Manuais, Automação E2E e API
 
 ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
 ![Newman](https://img.shields.io/badge/Newman-CLI-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
