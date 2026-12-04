@@ -188,13 +188,13 @@
               }
             },
             "url": {
-              "raw": "{{BaseURL}}/usuarios/aWTUcyrMNjnZhAWi",
+              "raw": "{{BaseURL}}/usuarios/uOSTZ80TIae53lyH",
               "host": [
                 "{{BaseURL}}"
               ],
               "path": [
                 "usuarios",
-                "aWTUcyrMNjnZhAWi"
+                "uOSTZ80TIae53lyH"
               ]
             }
           },
