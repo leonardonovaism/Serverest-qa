@@ -14,6 +14,30 @@
 
 Durante o desenvolvimento, foram realizados testes para validar funcionalidades, identificar possíveis falhas e verificar o comportamento esperado da aplicação, utilizando ferramentas e práticas presentes no cotidiano de profissionais de QA.
 
+## Sistema testado
+
+**ServeRest** é uma aplicação desenvolvida para fins de aprendizado e prática de testes de software, disponibilizando uma interface web e uma API REST que permitem simular funcionalidades de um sistema de comércio eletrônico.
+
+Foram utilizados dois ambientes:
+
+- **Aplicação Web:** [https://front.serverest.dev/](https://front.serverest.dev/)
+- **API REST:** [https://serverest.dev/](https://serverest.dev/)
+
+Os testes contemplaram funcionalidades de autenticação, cadastro de usuários e validações dos serviços disponibilizados pela API.
+
+
+## Aprendizados e objetivos
+
+O desenvolvimento deste projeto proporcionou experiência prática em diferentes etapas do processo de QA, incluindo:
+
+- Planejamento e execução de testes manuais.
+- Automação de testes funcionais com Cypress.
+- Testes e validações de APIs REST.
+- Desenvolvimento de scripts de automação com JavaScript.
+- Gerenciamento de collections e variáveis no Postman.
+- Versionamento de código com Git e GitHub.
+- Implementação de integração contínua com GitHub Actions.
+- Execução automatizada de testes em pipelines CI/CD.
 
 
 ## 🛠️ Tecnologias Utilizadas
